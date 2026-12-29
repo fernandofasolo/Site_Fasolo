@@ -7,11 +7,11 @@
   ],
   "headers": [
     {
-      "source": "/esim-discord/:path*",
+      "source": "/esim-discord(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     },
     {
-      "source": "/copa2026/admin/:path*",
+      "source": "/copa2026/admin(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]
