@@ -62,3 +62,15 @@ Ao final, gerar tabela com:
 
 ## Recomendações
 [Claude preenche aqui após a auditoria]
+
+## Regras de indexação do site
+- Página fora do índice: `noindex` (meta tag + `X-Robots-Tag` no `vercel.json`) e o filtro do sitemap em `astro.config.mjs`. **Não usar `Disallow`** no robots.txt: ele impede o Google de ler o noindex e gera o aviso "Bloqueada pelo robots.txt".
+- Páginas do Astro recebem a canônica pelo `src/components/BaseHead.astro`.
+- A Copa (`copa2026/`, SPA) recebe a canônica por um script inline no `copa2026/index.html`. Rota nova na Copa ⇒ incluir na lista `rotas` desse script.
+- Padrões de `headers` no `vercel.json`: usar `/rota(.*)`. O padrão `/rota/:path*` não casa com `/rota/` (barra final).
+
+## Histórico
+- **29/12/2026**: corrigidos dois avisos do Search Console (commits `ccec071`, `b0e7f4d`):
+  - "Cópia sem página canônica selecionada pelo usuário" → `/copa2026/*` servia o mesmo HTML sem canônica; agora há canônica por rota, e o `/admin` tem noindex.
+  - "Bloqueada pelo robots.txt" → saiu o `Disallow: /esim-discord/`; o noindex ficou na meta e no cabeçalho.
+  - Pendente: clicar em "Validar correção" no Search Console nos dois avisos.
