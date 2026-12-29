@@ -4,5 +4,15 @@
       "source": "/copa2026/:path*",
       "destination": "/copa2026/index.html"
     }
+  ],
+  "headers": [
+    {
+      "source": "/esim-discord/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/copa2026/admin/:path*",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
   ]
 }

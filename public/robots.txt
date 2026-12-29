@@ -1,8 +1,9 @@
 User-agent: *
 Allow: /
 
-# Paginas internas (nao listadas no menu nem no sitemap).
-# Manter em sincronia com o filter do sitemap em astro.config.mjs.
-Disallow: /esim-discord/
+# Paginas internas (/esim-discord/) NAO entram aqui de proposito: um Disallow
+# impede o Google de ler o noindex e gera o aviso "Bloqueada pelo robots.txt".
+# Elas saem do indice pelo noindex (meta + X-Robots-Tag no vercel.json) e
+# ficam fora do sitemap (filter em astro.config.mjs).
 
 Sitemap: https://fasolo.ia.br/sitemap-index.xml

@@ -8,6 +8,28 @@
     <meta name="description" content="Acompanhe a Copa do Mundo FIFA 2026 — jogos, grupos, escalações e bolão." />
     <meta name="theme-color" content="#0A0A0A" />
 
+    <!-- Canonical por rota: o vercel.json serve este mesmo HTML para qualquer
+         /copa2026/*, entao sem isto o Google ve duplicatas sem canonica.
+         Rotas conhecidas apontam para si mesmas; o resto (e o /admin) vai
+         para a raiz da Copa, e o /admin ainda leva noindex. -->
+    <script>
+      (function () {
+        var base = 'https://fasolo.ia.br/copa2026/';
+        var rotas = ['bolao', 'elencos', 'escalacao', 'grupos', 'tabela'];
+        var seg = location.pathname.replace(/^\/copa2026\/?/, '').split('/')[0].toLowerCase();
+        var link = document.createElement('link');
+        link.rel = 'canonical';
+        link.href = rotas.indexOf(seg) >= 0 ? base + seg : base;
+        document.head.appendChild(link);
+        if (seg === 'admin') {
+          var m = document.createElement('meta');
+          m.name = 'robots';
+          m.content = 'noindex, nofollow';
+          document.head.appendChild(m);
+        }
+      })();
+    </script>
+
     <!-- Open Graph -->
     <meta property="og:type"        content="website" />
     <meta property="og:title"       content="Copa do Mundo 2026" />
